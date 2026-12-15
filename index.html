@@ -521,7 +521,11 @@ function loadSubs(slug){
   var panel=document.getElementById('lyricPanel');
   if(!subLines.length){
     panel.style.display='block';
-    document.getElementById('lyricBody').innerHTML='<div class="lyric-empty">字幕由小了生成失败</div>';
+    var st=(current&&current.subState)||'';
+    var msg = st==='none' ? '该资源暂不支持生成字幕'
+           : st==='pending' ? '字幕整理中，敬请期待'
+           : '字幕由小了生成失败';
+    document.getElementById('lyricBody').innerHTML='<div class="lyric-empty">'+msg+'</div>';
     return;
   }
   panel.style.display='block';
