@@ -3,6 +3,7 @@
 // 线上文件名全英文；title 为网页显示的原始名称。
 // 视频 levels 为该内容支持的清晰度档（从高到低）；文件在 media/<slug>/<level>.mp4。
 // 音频为 media/<slug>/audio.m4a。
+// intro：页面上显示的简洁介绍；detail：只交给小了的详细后台资料，不在页面展示。
 window.MEDIA = [
   {
     slug: "fragrant-myrrh-shizuku-chen",
@@ -12,7 +13,9 @@ window.MEDIA = [
     duration: "1:59",
     durationSec: 119.1,
     orientation: "landscape",
-    levels: ["1080p", "720p", "480p", "360p", "240p", "144p"]
+    levels: ["1080p", "720p", "480p", "360p", "240p", "144p"],
+    intro: "基督教赞美诗《馨香的没药》影像，Shizuku Chen 教练版本，时长约2分钟。",
+    detail: "本内容为基督教赞美诗《馨香的没药》的影像版本，指导/表演者为 Shizuku Chen 教练，时长1分59秒，横屏，最高1080p。《馨香的没药》是华人教会常见赞美诗；“没药”在圣经中是贵重香料，常用来比喻基督的馨香、降卑与舍己，同名诗歌流传多个词曲版本（如萍萍/小草版、恩蒙词/McDowell曲版）。已知资料到此为止：不要臆测教练身份，不要逐句编造歌词，画面具体形式（演唱/跟练/讲解）以实际播放为准。"
   },
   {
     slug: "last-christmas-grace-zhou",
@@ -22,7 +25,9 @@ window.MEDIA = [
     duration: "0:52",
     durationSec: 51.9,
     orientation: "landscape",
-    levels: ["720p", "480p", "360p", "240p", "144p"]
+    levels: ["720p", "480p", "360p", "240p", "144p"],
+    intro: "经典圣诞歌曲《Last Christmas》演唱视频，Grace Zhou，约52秒，横屏。",
+    detail: "本内容为《Last Christmas》演唱视频，演唱者 Grace Zhou，时长0:52，横屏，最高720p。《Last Christmas》是英国双人组合 Wham!（威猛乐队）1984年的圣诞流行金曲，由 George Michael 创作并演唱，是全球流传最广的圣诞歌曲之一，常被翻唱。本视频为 Grace Zhou 的翻唱版本；不要编造演唱者背景与未提供的歌词细节。"
   },
   {
     slug: "last-christmas-anna-zhang",
@@ -32,7 +37,9 @@ window.MEDIA = [
     duration: "1:21",
     durationSec: 81.4,
     orientation: "portrait",
-    levels: ["480p", "360p", "240p", "144p"]
+    levels: ["480p", "360p", "240p", "144p"],
+    intro: "《Last Christmas》演唱视频，Anna Zhang，约1分21秒，竖屏。",
+    detail: "本内容为《Last Christmas》演唱视频，演唱者 Anna Zhang，时长1:21，竖屏，最高480p。《Last Christmas》是 Wham! 1984年圣诞金曲，George Michael 创作。这是 Anna Zhang 的翻唱版本，与 Grace Zhou 版是两条独立录制。不要编造演唱者背景与未提供的歌词细节。"
   },
   {
     slug: "lawrence-violin-ella-zhao",
@@ -42,7 +49,9 @@ window.MEDIA = [
     duration: "4:52",
     durationSec: 291.7,
     orientation: "portrait",
-    levels: ["480p", "360p", "240p", "144p"]
+    levels: ["480p", "360p", "240p", "144p"],
+    intro: "《Merry Christmas Mr. Lawrence》小提琴演奏，Ella Zhao，约4分52秒，竖屏。",
+    detail: "本内容为《Merry Christmas Mr. Lawrence》（圣诞快乐，劳伦斯先生）小提琴演奏视频，演奏者 Ella Zhao，时长4:52，竖屏，最高480p。该曲是坂本龙一（Ryuichi Sakamoto）为1983年同名电影创作的配乐，也是他的代表作之一，旋律被广泛改编为纯音乐演奏，此为小提琴独奏改编版。与 Joshua Chen 的钢琴版是两条独立作品。不要编造演奏者背景；作曲家生平只讲公认常识，不展开未提供细节。"
   },
   {
     slug: "studio-intro-old",
@@ -53,7 +62,9 @@ window.MEDIA = [
     durationSec: 97.9,
     orientation: "landscape",
     levels: ["480p", "360p", "240p", "144p"],
-    archive: true
+    archive: true,
+    intro: "工作室旧版介绍视频存档，时长约1分38秒，仅作历史留存。",
+    detail: "本内容为工作室早期的介绍视频，属于旧版存档（archive），时长1:38，横屏，最高480p，用于历史留存，不代表当前版本。不要把它说成最新介绍。"
   },
   {
     slug: "lawrence-piano-joshua-chen",
@@ -63,7 +74,9 @@ window.MEDIA = [
     duration: "1:11",
     durationSec: 71.0,
     orientation: "square",
-    quality: "音质 90kbps"
+    quality: "音质 90kbps",
+    intro: "《Merry Christmas Mr. Lawrence》钢琴演奏音频，Joshua ZY Chen，约1分11秒，音质90kbps。",
+    detail: "本内容为《Merry Christmas Mr. Lawrence》钢琴演奏音频，演奏者 Joshua ZY Chen，时长1:11，音质90kbps。该曲为坂本龙一1983年电影同名配乐代表作，此为钢琴版。与 Ella Zhao 的小提琴版是两条独立作品。不要编造演奏者背景。"
   },
   {
     slug: "silent-night-simeon-xia",
@@ -73,7 +86,9 @@ window.MEDIA = [
     duration: "0:39",
     durationSec: 39.1,
     orientation: "square",
-    quality: "音质 60kbps"
+    quality: "音质 60kbps",
+    intro: "圣诞颂歌《Silent Night》（平安夜），Simeon Xia，约39秒，音质60kbps。",
+    detail: "本内容为圣诞颂歌《Silent Night》（平安夜），演绎者 Simeon Xia，时长0:39，音质60kbps。《Silent Night》是1818年在奥地利诞生的著名圣诞颂歌，德语原名 Stille Nacht，由 Franz Xaver Gruber 作曲、Joseph Mohr 作词，是世界上被翻译语种最多的歌曲之一。不要编造演绎者背景。"
   },
   {
     slug: "farm-music-test",
@@ -84,6 +99,8 @@ window.MEDIA = [
     durationSec: 189.6,
     orientation: "square",
     quality: "音质 60kbps",
-    archive: true
+    archive: true,
+    intro: "农场主题配乐测试存档，约3分10秒，音质60kbps，仅作测试留存。",
+    detail: "本内容为农场主题背景音乐的测试存档（archive），时长3:10，音质60kbps，仅用于测试与留存，非正式发行曲目。不要描述为正式作品。"
   }
 ];
