@@ -122,17 +122,17 @@
   .audio-card audio{width:100%}
   /* 滚雪球场景：小人推着雪球沿雪地前进，雪球随进度变大 */
   .snow-scene{
-    position:relative;height:128px;margin:6px 0 10px;overflow:hidden;border-radius:16px;
-    background:linear-gradient(#cfe6ff 0%,#e6f2ff 55%,#f7fbff 100%);
+    position:relative;height:150px;margin:6px 0 10px;overflow:hidden;border-radius:16px;
+    background:linear-gradient(#bfe0ff 0%,#e2f0ff 60%,#f7fbff 100%);
   }
-  .snow-ground{position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(#fff,#e9f1ff);border-top:2px solid #d8e7ff}
+  .snow-ground{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#fff,#e7f0ff);border-top:2px solid #d4e6ff}
   .snow-ball{
-    position:absolute;bottom:24px;left:0;width:36px;height:36px;border-radius:50%;z-index:1;
-    background:radial-gradient(circle at 35% 30%,#fff,#dbe8ff);border:1px solid #cfe0ff;
-    transform:translateX(-50%);box-shadow:0 3px 8px rgba(120,150,210,.25);
+    position:absolute;bottom:22px;left:0;width:40px;height:40px;border-radius:50%;z-index:1;
+    background:radial-gradient(circle at 35% 30%,#fff,#d8e6ff);border:1px solid #cfe0ff;
+    transform:translateX(-50%) scale(.5);box-shadow:0 4px 10px rgba(120,150,210,.3);
   }
   .snow-walker{
-    position:absolute;bottom:30px;left:0;font-size:30px;z-index:2;line-height:1;
+    position:absolute;bottom:26px;left:0;font-size:34px;z-index:2;line-height:1;
     transform:translateX(-50%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));
   }
   .snow-scene .flake{position:absolute;top:-12px;color:#fff;font-size:14px;opacity:.9;animation:flakeFall linear infinite;pointer-events:none;text-shadow:0 0 2px #bcd4ff}
@@ -664,14 +664,15 @@ function vctrlFullscreen(){
   else if(v.webkitEnterFullscreen){ v.webkitEnterFullscreen(); }
   else if(v.webkitRequestFullscreen){ v.webkitRequestFullscreen(); }
 }
-// 滚雪球：pct 0–1，小人推车随进度右移，雪球随进度变大
+// 滚雪球：pct 0–1，雪球在前方滚动、随进度越滚越大；小人在后方跟着推
 function updateSnow(pct){
   var w=document.getElementById('snowWalker'), b=document.getElementById('snowBall');
   if(!w||!b) return;
   pct=Math.max(0,Math.min(1,pct));
-  w.style.left=(8+pct*84)+'%';
-  b.style.left=(8+pct*84)+'%';
-  var s=0.55+pct*1.35;
+  var pos=12+pct*76;            // 雪球横向位置 12%→88%
+  b.style.left=pos+'%';
+  w.style.left=(pos-8)+'%';     // 小人在雪球左后方
+  var s=0.5+pct*1.4;            // 雪球 20px→76px 越滚越大
   b.style.transform='translateX(-50%) scale('+s.toFixed(2)+')';
 }
 // 对外暴露当前播放状态（供看板娘/页面脚本读取）：标题、当前字幕句、时间、时长、倍速、是否播放中
