@@ -322,7 +322,9 @@
         <span id="levelBar" class="level-bar"></span>
       </div>
       <div class="ctrl-row">
-        <button class="tool-btn" id="loopBtn" onclick="toggleLoop(this)">🔁 循环</button>
+        <button class="tool-btn" id="prevBtn" onclick="playPrev()" title="上一首">⏮ 上一首</button>
+        <button class="tool-btn" id="nextBtn" onclick="playNext()" title="下一首">⏭ 下一首</button>
+        <button class="tool-btn" id="modeBtn" onclick="cycleMode()" title="播放模式：顺序 / 单曲 / 随机">🔁 顺序播放</button>
       </div>
       <div class="hint" id="qualityHint">自动模式优先流畅播放，你也可以手动切换清晰度</div>
       <div class="hint" id="rateHint"></div>
@@ -459,6 +461,7 @@ function showPlayer(m){
   // 降级环境用原生控件；否则关闭原生控件、走自绘条
   var vm=document.getElementById('player'), au=document.getElementById('audioPlayer');
   if(DOWNGRADE){vm.controls=true;au.controls=true;}else{vm.controls=false;au.controls=false;}
+  applyLoopForMode();
   loadSubs(m.slug);
   vctrlUpdate();
   window.scrollTo(0,0);
@@ -556,6 +559,11 @@ function updateLyrics(t){
   });
   ['play','pause','loadedmetadata','canplay','progress'].forEach(function(ev){
     el.addEventListener(ev,vctrlUpdate);
+  });
+  // 播完自动切下一首（单曲循环由 loop 拦截，不会走到这里）
+  el.addEventListener('ended',function(){
+    if(playMode==='single') return;
+    playNext();
   });
 });
 
@@ -749,12 +757,57 @@ function resetRateUI(){
   document.getElementById('rateInput').value='';
 }
 
-/* ---------- 循环 / 分享 ---------- */
-function toggleLoop(btn){
+/* ---------- 播放队列 / 模式（顺序循环 / 单曲循环 / 随机）/ 上下首 ---------- */
+var playQueue = list.slice();
+var playMode = 'list'; // list=顺序循环  single=单曲循环  shuffle=随机
+var lastShuffleIdx = -1;
+
+function queueIndex(){
+  for(var i=0;i<playQueue.length;i++) if(playQueue[i].slug===current.slug) return i;
+  return -1;
+}
+// 按当前模式设置 loop：仅单曲循环让浏览器自身循环
+function applyLoopForMode(){
   var v=document.getElementById('player'), a=document.getElementById('audioPlayer');
-  var on=!btn.classList.contains('active');
-  v.loop=on; a.loop=on;
-  btn.classList.toggle('active',on);
+  var loop = playMode==='single';
+  v.loop=loop; a.loop=loop;
+}
+function cycleMode(){
+  playMode = playMode==='list' ? 'single' : playMode==='single' ? 'shuffle' : 'list';
+  var labels={list:'🔁 顺序播放',single:'🔂 单曲循环',shuffle:'🔀 随机播放'};
+  var btn=document.getElementById('modeBtn');
+  btn.textContent=labels[playMode];
+  btn.classList.toggle('active', playMode!=='list');
+  applyLoopForMode();
+}
+function tryPlay(el){ if(!el) return; var p=el.play(); if(p&&p.catch) p.catch(function(){}); }
+function goToItem(m, autoplay){
+  if(!m) return;
+  openItem(m.slug);
+  if(autoplay) tryPlay(activeMedia());
+}
+function randomNext(curIdx){
+  if(playQueue.length<=1) return curIdx<0?0:curIdx;
+  var n;
+  do{ n=Math.floor(Math.random()*playQueue.length); }while(n===curIdx || n===lastShuffleIdx);
+  lastShuffleIdx=n;
+  return n;
+}
+function playNext(){
+  if(!playQueue.length) return;
+  var i=queueIndex(), n;
+  if(playMode==='shuffle'){ n=randomNext(i); }
+  else{ n=(i+1)%playQueue.length; } // 顺序：末尾回到第一首
+  goToItem(playQueue[n], true);
+}
+function playPrev(){
+  var el=activeMedia();
+  // 已播放超过3秒：先回到本首开头，而不是直接切走（标准播放器习惯）
+  if(el && el.currentTime>3){ el.currentTime=0; return; }
+  if(!playQueue.length) return;
+  var i=queueIndex(), n;
+  n = playMode==='shuffle' ? randomNext(i) : (i-1+playQueue.length)%playQueue.length;
+  goToItem(playQueue[n], true);
 }
 function shareLink(){
   var url;
