@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>媒体收藏夹</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+    --primary:#3b82f6; --primary-dark:#2563eb; --line:#e5e7eb;
+    --radius:16px; --shadow:0 2px 10px rgba(17,24,39,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+  }
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    padding:14px 18px;display:flex;align-items:center;gap:12px;
+  }
+  .topbar h1{font-size:1.25rem;font-weight:700;letter-spacing:.5px}
+  .topbar .back{
+    display:none;border:none;background:none;font-size:1rem;color:var(--primary);
+    cursor:pointer;padding:6px 8px;border-radius:8px;
+  }
+  .topbar .back:active{background:#eef2ff}
+  /* ---------- 列表视图 ---------- */
+  .wrap{max-width:960px;margin:0 auto;padding:18px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .search{
+    flex:1;min-width:180px;padding:11px 16px;font-size:1rem;
+    border:1.5px solid var(--line);border-radius:24px;outline:none;background:#fff;
+  }
+  .search:focus{border-color:var(--primary)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;color:var(--muted);
+    padding:7px 16px;border-radius:20px;font-size:.92rem;cursor:pointer;
+  }
+  .chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .grid{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  }
+  .card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;
+    display:flex;flex-direction:column;
+  }
+  .card:active{transform:scale(.98)}
+  .cover{
+    height:150px;display:flex;align-items:center;justify-content:center;
+    font-size:3rem;color:#fff;position:relative;
+  }
+  .cover .dur{
+    position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);
+    color:#fff;font-size:.8rem;padding:2px 9px;border-radius:12px;
+  }
+  .cover .kind-badge{
+    position:absolute;left:10px;top:10px;background:rgba(255,255,255,.9);
+    color:#374151;font-size:.78rem;padding:2px 10px;border-radius:12px;font-weight:600;
+  }
+  .card-body{padding:14px 16px 16px}
+  .card-title{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+  .card-sub{font-size:.9rem;color:var(--muted)}
+  .empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:1.05rem}
+  /* 渐变配色 */
+  .g1{background:linear-gradient(135deg,#667eea,#764ba2)}
+  .g2{background:linear-gradient(135deg,#f093fb,#f5576c)}
+  .g3{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+  .g4{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+  .g5{background:linear-gradient(135deg,#fa709a,#fee140)}
+  .g6{background:linear-gradient(135deg,#30cfd0,#330867)}
+  .g7{background:linear-gradient(135deg,#89f7fe,#66a6ff)}
+  .g8{background:linear-gradient(135deg,#cfd9df,#e2ebf0)}
+  /* ---------- 播放视图 ---------- */
+  #playerView{display:none}
+  .player-stage{
+    max-width:860px;margin:0 auto;padding:18px;
+  }
+  .media-box{
+    background:#000;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  }
+  .media-box video{width:100%;display:block;max-height:70vh;background:#000}
+  .audio-card{
+    background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);
+  }
+  .audio-card .a-title{font-size:1.15rem;font-weight:600;margin-bottom:4px}
+  .audio-card .a-sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+  .audio-card audio{width:100%}
+  .meta{padding:18px 4px 6px}
+  .meta h2{font-size:1.3rem;margin-bottom:4px}
+  .meta .sub{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+  .meta .note{color:var(--muted);font-size:.9rem}
+  /* 自定义控制条 */
+  .controls{
+    margin-top:16px;background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:12px;
+  }
+  .ctrl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ctrl-label{font-size:.88rem;color:var(--muted);min-width:64px}
+  .rate-btn{
+    border:1.5px solid var(--line);background:#fff;color:var(--text);
+    padding:6px 12px;border-radius:16px;font-size:.9rem;cursor:pointer;
+  }
+  .rate-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .rate-input{
+    width:88px;padding:6px 8px;border:1.5px solid var(--line);border-radius:16px;
+    font-size:.9rem;text-align:center;outline:none;
+  }
+  .tool-btn{
+    border:1.5px solid var(--line);background:#fff;color:var(--text);
+    padding:7px 14px;border-radius:16px;font-size:.9rem;cursor:pointer;
+  }
+  .tool-btn.active{background:#eef2ff;border-color:var(--primary);color:var(--primary-dark)}
+  .level-bar{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .level-btn{
+    border:1.5px solid var(--line);background:#fff;color:var(--text);
+    padding:6px 13px;border-radius:16px;font-size:.9rem;cursor:pointer;
+  }
+  .level-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .hint{font-size:.82rem;color:var(--muted)}
+  /* 自定义右键菜单 */
+  #ctxMenu{
+    position:fixed;z-index:999;width:180px;background:#fff;border-radius:12px;
+    box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden;display:none;
+    font-size:.92rem;
+  }
+  #ctxMenu button{
+    display:block;width:100%;text-align:left;border:none;background:none;
+    padding:11px 16px;cursor:pointer;color:var(--text);font-size:.92rem;
+  }
+  #ctxMenu button:hover{background:#f0f4ff;color:var(--primary-dark)}
+  #ctxMenu .ctx-note{padding:9px 16px;font-size:.78rem;color:#aaa;border-top:1px solid var(--line)}
+  body{user-select:none;-webkit-touch-callout:none}
+  video,audio{-webkit-touch-callout:none;pointer-events:auto}
+  .share-line{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .share-line a,.share-line button{
+    text-decoration:none;display:inline-block;padding:9px 18px;border-radius:20px;
+    font-size:.92rem;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--text);
+  }
+  .share-line .primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  @media(min-width:640px){
+    .topbar h1{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="back" id="backBtn" onclick="goBack()">← 返回列表</button>
+  <h1 id="topTitle">🎵 媒体收藏夹</h1>
+</header>
+
+<!-- 列表视图 -->
+<div class="wrap" id="listView">
+  <div class="toolbar">
+    <input class="search" id="searchInput" placeholder="搜索标题或表演者…" oninput="render()">
+    <div class="filters">
+      <button class="chip active" data-f="all" onclick="setFilter('all',this)">全部</button>
+      <button class="chip" data-f="video" onclick="setFilter('video',this)">🎬 视频</button>
+      <button class="chip" data-f="audio" onclick="setFilter('audio',this)">🎵 音频</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- 播放视图 -->
+<div id="playerView">
+  <div class="player-stage">
+    <div class="media-box" id="videoBox" style="display:none">
+      <video id="player" controls preload="none" playsinline></video>
+    </div>
+    <div class="audio-card" id="audioBox" style="display:none">
+      <div class="a-title" id="aTitle"></div>
+      <div class="a-sub" id="aSub"></div>
+      <audio id="audioPlayer" controls preload="none"></audio>
+    </div>
+
+    <div class="meta">
+      <h2 id="mTitle"></h2>
+      <div class="sub" id="mSub"></div>
+      <div class="note" id="mNote"></div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-row">
+        <span class="ctrl-label">倍速</span>
+        <button class="rate-btn" data-rate="0.5" onclick="setRate(0.5,this)">0.5×</button>
+        <button class="rate-btn active" data-rate="1" onclick="setRate(1,this)">1×</button>
+        <button class="rate-btn" data-rate="1.25" onclick="setRate(1.25,this)">1.25×</button>
+        <button class="rate-btn" data-rate="1.5" onclick="setRate(1.5,this)">1.5×</button>
+        <button class="rate-btn" data-rate="2" onclick="setRate(2,this)">2×</button>
+        <input class="rate-input" id="rateInput" type="number" min="0.01" max="100" step="0.01" placeholder="自定义" onchange="applyCustomRate()">
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">画质</span>
+        <span id="levelBar" class="level-bar"></span>
+      </div>
+      <div class="ctrl-row">
+        <button class="tool-btn" id="loopBtn" onclick="toggleLoop(this)">🔁 循环</button>
+      </div>
+      <div class="hint" id="qualityHint">自动模式优先流畅播放，你也可以手动切换清晰度</div>
+      <div class="hint" id="rateHint"></div>
+    </div>
+
+    <div class="share-line">
+      <button class="primary" onclick="copyLink()">🔗 复制本条链接</button>
+      <button onclick="window.location.reload()">刷新重新加载</button>
+    </div>
+  </div>
+</div>
+
+<!-- 自定义右键菜单 -->
+<div id="ctxMenu">
+  <button onclick="ctxPlayPause()">▶ / ⏸ 播放暂停</button>
+  <button onclick="ctxBack()">← 返回列表</button>
+  <div class="ctx-note">本内容受保护，禁止下载</div>
+</div>
+
+<script src="data.js"></script>
+<script>
+var list = window.MEDIA || [];
+var filter = 'all';
+var keyword = '';
+var current = null;
+var grads = ['g1','g2','g3','g4','g5','g6','g7','g8'];
+
+/* ---------- 列表渲染 ---------- */
+function render(){
+  var grid = document.getElementById('grid');
+  var q = keyword.trim().toLowerCase();
+  var rows = list.filter(function(m){
+    if(filter!=='all' && m.kind!==filter) return false;
+    if(q && (m.title+' '+m.subtitle+' '+(m.note||'')).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  if(rows.length===0){
+    grid.innerHTML = '<div class="empty">没有找到匹配的内容</div>';
+    return;
+  }
+  grid.innerHTML = rows.map(function(m){
+    var gi = list.indexOf(m) % grads.length;
+    var icon = m.kind==='video' ? '🎬' : '🎵';
+    var badge = m.archive ? '存档' : (m.kind==='video'?'视频':'音频');
+    return '<div class="card" onclick="openItem(\''+m.slug+'\')">'+
+      '<div class="cover '+grads[gi]+'">'+icon+
+        '<span class="kind-badge">'+badge+'</span>'+
+        '<span class="dur">'+m.duration+'</span>'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<div class="card-title">'+m.title+'</div>'+
+        '<div class="card-sub">'+m.subtitle+'</div>'+
+      '</div></div>';
+  }).join('');
+}
+
+function setFilter(f,btn){
+  filter=f;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
+  btn.classList.add('active');
+  render();
+}
+
+document.getElementById('searchInput').addEventListener('input',function(e){
+  keyword=e.target.value; render();
+});
+
+/* ---------- 播放视图 ---------- */
+function findItem(slug){
+  for(var i=0;i<list.length;i++) if(list[i].slug===slug) return list[i];
+  return null;
+}
+
+function openItem(slug){
+  var m = findItem(slug);
+  if(!m) return;
+  current = m;
+  history.replaceState(null,'','?v='+slug);
+  showPlayer(m);
+}
+
+var currentLevel = null;
+var autoMode = true;
+
+function showPlayer(m){
+  current=m;
+  autoMode=true;
+  document.getElementById('listView').style.display='none';
+  document.getElementById('playerView').style.display='block';
+  document.getElementById('backBtn').style.display='inline-block';
+  document.getElementById('topTitle').textContent='▶ 正在播放';
+
+  var vBox=document.getElementById('videoBox'), aBox=document.getElementById('audioBox');
+  var video=document.getElementById('player'), audio=document.getElementById('audioPlayer');
+
+  // 清掉旧源
+  video.pause(); audio.pause();
+  video.removeAttribute('src'); audio.removeAttribute('src');
+  video.load(); audio.load();
+
+  if(m.kind==='video'){
+    vBox.style.display='block'; aBox.style.display='none';
+    currentLevel = m.levels[0];
+    renderLevelBar(m);
+    loadVideoLevel(m.levels[0], false);
+  }else{
+    vBox.style.display='none'; aBox.style.display='block';
+    document.getElementById('aTitle').textContent=m.title;
+    document.getElementById('aSub').textContent=m.subtitle;
+    audio.src='media/'+m.slug+'/audio.m4a';
+    document.getElementById('levelBar').innerHTML='<span class="hint">'+(m.quality||'')+'</span>';
+  }
+  document.getElementById('mTitle').textContent=m.title;
+  document.getElementById('mSub').textContent=m.subtitle;
+  document.getElementById('mNote').textContent='';
+  document.getElementById('rateHint').textContent='';
+  resetRateUI();
+  window.scrollTo(0,0);
+}
+
+function renderLevelBar(m){
+  var bar=document.getElementById('levelBar');
+  bar.innerHTML='';
+  var auto=document.createElement('button');
+  auto.className='level-btn'+(autoMode?' active':'');
+  auto.textContent='自动';
+  auto.onclick=function(){autoMode=true;renderLevelBar(m)};
+  bar.appendChild(auto);
+  m.levels.forEach(function(lv){
+    var b=document.createElement('button');
+    b.className='level-btn'+(!autoMode && lv===currentLevel?' active':'');
+    b.textContent=lv;
+    b.onclick=function(){switchLevel(lv)};
+    bar.appendChild(b);
+  });
+}
+
+function loadVideoLevel(level, keepPos){
+  var video=document.getElementById('player');
+  var rate=video.playbackRate||1;
+  var pos=keepPos?video.currentTime:0;
+  video.src='media/'+current.slug+'/'+level+'.mp4';
+  video.load();
+  video.addEventListener('loadedmetadata',function on(){
+    if(keepPos) video.currentTime=Math.min(pos,(video.duration||0));
+    video.playbackRate=rate;
+    video.removeEventListener('loadedmetadata',on);
+  });
+}
+
+function switchLevel(lv){
+  if(!current||current.kind!=='video') return;
+  autoMode=false;
+  if(lv===currentLevel) return;
+  currentLevel=lv;
+  renderLevelBar(current);
+  loadVideoLevel(lv, true);
+}
+
+function goBack(){
+  history.replaceState(null,'',location.pathname);
+  document.getElementById('playerView').style.display='none';
+  document.getElementById('listView').style.display='block';
+  document.getElementById('backBtn').style.display='none';
+  document.getElementById('topTitle').textContent='🎵 媒体收藏夹';
+  var video=document.getElementById('player'), audio=document.getElementById('audioPlayer');
+  video.pause(); audio.pause();
+}
+
+/* ---------- 倍速 ---------- */
+function activeMedia(){
+  var v=document.getElementById('player'), a=document.getElementById('audioPlayer');
+  return document.getElementById('videoBox').style.display!=='none' ? v : a;
+}
+function setRate(r,btn){
+  var el=activeMedia(); if(!el) return;
+  el.playbackRate=r;
+  document.querySelectorAll('.rate-btn').forEach(function(b){b.classList.remove('active')});
+  if(btn) btn.classList.add('active');
+  document.getElementById('rateInput').value='';
+  document.getElementById('rateHint').textContent='当前倍速：'+el.playbackRate.toFixed(2)+'×';
+}
+function applyCustomRate(){
+  var val=parseFloat(document.getElementById('rateInput').value);
+  var el=activeMedia(); if(!el||isNaN(val)) return;
+  // 输入范围 0.01–100；浏览器实际允许区间约 0.06–16，超出自动收敛
+  val=Math.min(100,Math.max(0.01,val));
+  el.playbackRate=val;
+  document.querySelectorAll('.rate-btn').forEach(function(b){b.classList.remove('active')});
+  var actual=el.playbackRate;
+  var msg='当前倍速：'+actual.toFixed(2)+'×';
+  if(Math.abs(actual-val)>0.01) msg+='（浏览器限制，已收敛到 '+actual.toFixed(2)+'×）';
+  document.getElementById('rateHint').textContent=msg;
+}
+function resetRateUI(){
+  document.querySelectorAll('.rate-btn').forEach(function(b){
+    b.classList.toggle('active',parseFloat(b.dataset.rate)===1);
+  });
+  document.getElementById('rateInput').value='';
+}
+
+/* ---------- 循环 / 分享 ---------- */
+function toggleLoop(btn){
+  var v=document.getElementById('player'), a=document.getElementById('audioPlayer');
+  var on=!btn.classList.contains('active');
+  v.loop=on; a.loop=on;
+  btn.classList.toggle('active',on);
+}
+function copyLink(){
+  var url=location.origin+location.pathname+'?v='+current.slug;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){alert('链接已复制：\n'+url)});
+  }else{
+    prompt('复制本条链接：',url);
+  }
+}
+
+/* ---------- 防下载：自定义右键菜单 / 禁拖拽长按 ---------- */
+var ctxMenu=document.getElementById('ctxMenu');
+function showCtx(x,y){
+  ctxMenu.style.display='block';
+  var w=180,h=120;
+  ctxMenu.style.left=Math.min(x,window.innerWidth-w-8)+'px';
+  ctxMenu.style.top=Math.min(y,window.innerHeight-h-8)+'px';
+}
+function hideCtx(){ctxMenu.style.display='none'}
+document.addEventListener('contextmenu',function(e){e.preventDefault();showCtx(e.clientX,e.clientY);});
+document.addEventListener('click',hideCtx);
+document.addEventListener('scroll',hideCtx);
+function ctxPlayPause(){
+  hideCtx();
+  var el=activeMedia(); if(!el) return;
+  if(el.paused) el.play(); else el.pause();
+}
+function ctxBack(){hideCtx();goBack();}
+['dragstart','selectstart'].forEach(function(ev){
+  document.addEventListener(ev,function(e){e.preventDefault();});
+});
+
+/* ---------- 启动：识别 ?v=slug 或 #v/slug ---------- */
+(function init(){
+  var slug=new URLSearchParams(location.search).get('v');
+  if(!slug && location.hash.indexOf('#v/')===0) slug=location.hash.slice(3);
+  render();
+  if(slug){
+    var m=findItem(slug);
+    if(m) showPlayer(m);
+  }
+})();
+</script>
+</body>
+</html>
