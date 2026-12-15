@@ -175,12 +175,12 @@
 <div id="playerView">
   <div class="player-stage">
     <div class="media-box" id="videoBox" style="display:none">
-      <video id="player" controls preload="none" playsinline></video>
+      <video id="player" controls controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture preload="none" playsinline></video>
     </div>
     <div class="audio-card" id="audioBox" style="display:none">
       <div class="a-title" id="aTitle"></div>
       <div class="a-sub" id="aSub"></div>
-      <audio id="audioPlayer" controls preload="none"></audio>
+      <audio id="audioPlayer" controls controlsList="nodownload noremoteplayback" preload="none"></audio>
     </div>
 
     <div class="meta">
