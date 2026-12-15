@@ -37,6 +37,7 @@
   }
   .search:focus{border-color:var(--primary)}
   .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .share-top{margin-left:auto}
   .chip{
     border:1.5px solid var(--line);background:#fff;color:var(--muted);
     padding:7px 16px;border-radius:20px;font-size:.92rem;cursor:pointer;
@@ -165,6 +166,7 @@
       <button class="chip" data-f="video" onclick="setFilter('video',this)">🎬 视频</button>
       <button class="chip" data-f="audio" onclick="setFilter('audio',this)">🎵 音频</button>
     </div>
+    <button class="tool-btn share-top" onclick="shareLink()">🔗 生成分享链接</button>
   </div>
   <div class="grid" id="grid"></div>
 </div>
@@ -209,7 +211,7 @@
     </div>
 
     <div class="share-line">
-      <button class="primary" onclick="copyLink()">🔗 复制本条链接</button>
+      <button class="primary" onclick="shareLink()">🔗 生成分享链接</button>
       <button onclick="window.location.reload()">刷新重新加载</button>
     </div>
   </div>
@@ -219,7 +221,6 @@
 <div id="ctxMenu">
   <button onclick="ctxPlayPause()">▶ / ⏸ 播放暂停</button>
   <button onclick="ctxBack()">← 返回列表</button>
-  <div class="ctx-note">本内容受保护，禁止下载</div>
 </div>
 
 <script src="data.js"></script>
@@ -411,12 +412,17 @@ function toggleLoop(btn){
   v.loop=on; a.loop=on;
   btn.classList.toggle('active',on);
 }
-function copyLink(){
-  var url=location.origin+location.pathname+'?v='+current.slug;
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(function(){alert('链接已复制：\n'+url)});
+function shareLink(){
+  var url;
+  if(current && current.slug){
+    url=location.origin+location.pathname+'?v='+current.slug;
   }else{
-    prompt('复制本条链接：',url);
+    url=location.origin+location.pathname;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){alert('分享链接已复制：\n'+url)});
+  }else{
+    prompt('复制分享链接：',url);
   }
 }
 
