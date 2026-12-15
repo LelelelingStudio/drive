@@ -81,12 +81,39 @@
   /* ---------- 播放视图 ---------- */
   #playerView{display:none}
   .player-stage{
-    max-width:860px;margin:0 auto;padding:18px;
+    max-width:1080px;margin:0 auto;padding:18px;
+  }
+  .player-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;
+  }
+  @media(max-width:900px){
+    .player-grid{grid-template-columns:1fr}
   }
   .media-box{
     background:#000;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
   }
   .media-box video{width:100%;display:block;max-height:70vh;background:#000}
+  /* ---------- 字幕面板 ---------- */
+  .lyric-panel{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;position:sticky;top:76px;
+  }
+  @media(max-width:900px){.lyric-panel{position:static}}
+  .lyric-head{
+    padding:14px 18px;font-size:.9rem;font-weight:600;color:var(--muted);
+    border-bottom:1px solid var(--line);letter-spacing:.5px;
+  }
+  .lyric-body{padding:18px;max-height:62vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+  .lyric-line{
+    font-size:1.02rem;line-height:1.5;color:#9ca3af;transition:all .25s;
+    opacity:.45;transform:scale(.96);
+  }
+  .lyric-line.dim{opacity:.32;transform:scale(.94)}
+  .lyric-line.active{
+    opacity:1;transform:scale(1);color:var(--text);font-weight:600;font-size:1.12rem;
+  }
+  .lyric-empty{color:var(--muted);font-size:.9rem;text-align:center;padding:24px 10px}
+  .player-main{min-width:0}
   .audio-card{
     background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);
   }
@@ -125,6 +152,33 @@
   }
   .level-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
   .hint{font-size:.82rem;color:var(--muted)}
+  /* ---------- 自绘播放控制条（默认启用；降级版不渲染） ---------- */
+  .vctrl-bar{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:12px;
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+  .vctrl-play{
+    width:40px;height:40px;border-radius:50%;border:none;flex:0 0 auto;
+    background:var(--primary);color:#fff;font-size:1.05rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .vctrl-play:active{background:var(--primary-dark)}
+  .vctrl-track{flex:1;position:relative;height:28px;display:flex;align-items:center;cursor:pointer}
+  .vctrl-rail{position:relative;width:100%;height:6px;background:#e5e7eb;border-radius:6px}
+  .vctrl-buf{position:absolute;left:0;top:0;height:100%;background:#d1d5db;border-radius:6px;width:0}
+  .vctrl-fill{position:absolute;left:0;top:0;height:100%;background:var(--primary);border-radius:6px;width:0}
+  .vctrl-knob{
+    position:absolute;top:50%;width:14px;height:14px;border-radius:50%;
+    background:#fff;border:2px solid var(--primary);transform:translate(-50%,-50%);
+    left:0;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none;
+  }
+  .vctrl-time{font-size:.85rem;color:var(--muted);flex:0 0 auto;min-width:92px;text-align:right;font-variant-numeric:tabular-nums}
+  /* 非降级时隐藏原生 audio；降级时恢复显示 */
+  .audio-card audio{display:none}
+  body.downgrade .audio-card audio{display:block;width:100%}
+  /* 降级版：隐藏自绘条，使用原生控件 */
+  body.downgrade .vctrl-bar{display:none}
+  body.downgrade .media-box video,body.downgrade .audio-card audio{width:100%}
   /* 自定义右键菜单 */
   #ctxMenu{
     position:fixed;z-index:999;width:180px;background:#fff;border-radius:12px;
@@ -174,13 +228,27 @@
 <!-- 播放视图 -->
 <div id="playerView">
   <div class="player-stage">
+    <div class="player-grid">
+    <div class="player-main">
     <div class="media-box" id="videoBox" style="display:none">
-      <video id="player" controls controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture preload="none" playsinline></video>
+      <video id="player" controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture preload="none" playsinline></video>
     </div>
     <div class="audio-card" id="audioBox" style="display:none">
       <div class="a-title" id="aTitle"></div>
       <div class="a-sub" id="aSub"></div>
-      <audio id="audioPlayer" controls controlsList="nodownload noremoteplayback" preload="none"></audio>
+      <audio id="audioPlayer" controlsList="nodownload noremoteplayback" preload="none"></audio>
+    </div>
+
+    <div class="vctrl-bar" id="vctrlBar">
+      <button class="vctrl-play" id="vctrlPlay" onclick="vctrlToggle()">▶</button>
+      <div class="vctrl-track" id="vctrlTrack">
+        <div class="vctrl-rail">
+          <div class="vctrl-buf" id="vctrlBuf"></div>
+          <div class="vctrl-fill" id="vctrlFill"></div>
+          <div class="vctrl-knob" id="vctrlKnob"></div>
+        </div>
+      </div>
+      <div class="vctrl-time" id="vctrlTime">00:00 / 00:00</div>
     </div>
 
     <div class="meta">
@@ -214,6 +282,13 @@
       <button class="primary" onclick="shareLink()">🔗 生成分享链接</button>
       <button onclick="window.location.reload()">刷新重新加载</button>
     </div>
+    </div><!-- /player-main -->
+
+    <aside class="lyric-panel" id="lyricPanel" style="display:none">
+      <div class="lyric-head">歌词 / 字幕</div>
+      <div class="lyric-body" id="lyricBody"></div>
+    </aside>
+    </div><!-- /player-grid -->
   </div>
 </div>
 
@@ -223,7 +298,11 @@
   <button onclick="ctxBack()">← 返回列表</button>
 </div>
 
+<!-- 小了看板娘（SDK 接管浮层，无需自写） -->
+<script src="https://xiaole.leleleling.site/sdk/xiaole.js" data-preset="drive" data-size="150" data-zindex="9999"></script>
+
 <script src="data.js"></script>
+<script src="subtitles.js"></script>
 <script>
 var list = window.MEDIA || [];
 var filter = 'all';
@@ -321,6 +400,11 @@ function showPlayer(m){
   document.getElementById('mNote').textContent='';
   document.getElementById('rateHint').textContent='';
   resetRateUI();
+  // 降级环境用原生控件；否则关闭原生控件、走自绘条
+  var vm=document.getElementById('player'), au=document.getElementById('audioPlayer');
+  if(DOWNGRADE){vm.controls=true;au.controls=true;}else{vm.controls=false;au.controls=false;}
+  loadSubs(m.slug);
+  vctrlUpdate();
   window.scrollTo(0,0);
 }
 
@@ -371,6 +455,139 @@ function goBack(){
   document.getElementById('topTitle').textContent='🎵 媒体收藏夹';
   var video=document.getElementById('player'), audio=document.getElementById('audioPlayer');
   video.pause(); audio.pause();
+}
+
+/* ---------- 字幕面板（Spotify 式：当前句高亮，前后句淡化） ---------- */
+var subLines=[], subIdx=-1;
+function loadSubs(slug){
+  subLines=(window.SUBS&&window.SUBS[slug])||[];
+  subIdx=-1;
+  var panel=document.getElementById('lyricPanel');
+  if(!subLines.length){
+    panel.style.display='block';
+    document.getElementById('lyricBody').innerHTML='<div class="lyric-empty">字幕由小了生成失败</div>';
+    return;
+  }
+  panel.style.display='block';
+  renderSubWindow(-1);
+}
+function renderSubWindow(active){
+  var body=document.getElementById('lyricBody');
+  var html='';
+  for(var i=active-2;i<=active+2;i++){
+    if(i<0||i>=subLines.length)continue;
+    var cls=i===active?'lyric-line active':'lyric-line dim';
+    html+='<div class="'+cls+'">'+subLines[i].text+'</div>';
+  }
+  body.innerHTML=html||'<div class="lyric-empty">（暂无字幕）</div>';
+}
+function updateLyrics(t){
+  if(!subLines.length)return;
+  var idx=-1;
+  for(var i=subLines.length-1;i>=0;i--){if(t>=subLines[i].start){idx=i;break;}}
+  if(idx!==subIdx){subIdx=idx;renderSubWindow(idx);}
+}
+['player','audioPlayer'].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener('timeupdate',function(){
+    updateLyrics(el.currentTime);
+    publishNow();
+    vctrlUpdate();
+  });
+  ['play','pause','loadedmetadata','canplay','progress'].forEach(function(ev){
+    el.addEventListener(ev,vctrlUpdate);
+  });
+});
+
+/* ---------- 自绘播放控制条 + 环境降级 ---------- */
+// 检测到不适合自绘的环境（微信内置浏览器、缺少指针/触摸事件）时降级为原生控件
+var DOWNGRADE=(function(){
+  if(/[?&]downgrade=1/.test(location.search)) return true; // 手动强制降级
+  var ua=navigator.userAgent||'';
+  if(/MicroMessenger/i.test(ua)) return true; // 微信内置浏览器
+  if(!window.PointerEvent && !('ontouchstart' in window) && !window.TouchEvent) return true;
+  return false;
+})();
+if(DOWNGRADE) document.body.classList.add('downgrade');
+
+function fmtTime(s){
+  if(!isFinite(s)||s<0) s=0;
+  s=Math.floor(s);
+  var m=Math.floor(s/60), sec=s%60;
+  return (m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+}
+function vctrlToggle(){
+  var el=activeMedia(); if(!el) return;
+  if(el.paused) el.play(); else el.pause();
+}
+function vctrlUpdate(){
+  var el=activeMedia();
+  var btn=document.getElementById('vctrlPlay');
+  if(btn) btn.textContent=(el && !el.paused)?'⏸':'▶';
+  if(!el) return;
+  var dur=el.duration||0, cur=el.currentTime||0;
+  var pct=dur?(cur/dur*100):0;
+  var fill=document.getElementById('vctrlFill'), knob=document.getElementById('vctrlKnob');
+  var time=document.getElementById('vctrlTime');
+  if(fill) fill.style.width=pct+'%';
+  if(knob) knob.style.left=pct+'%';
+  if(time) time.textContent=fmtTime(cur)+' / '+fmtTime(dur);
+  var buf=document.getElementById('vctrlBuf');
+  if(buf && el.buffered && el.buffered.length && dur){
+    var end=0; try{end=el.buffered.end(el.buffered.length-1);}catch(e){}
+    buf.style.width=Math.min(100,end/dur*100)+'%';
+  }
+}
+// 进度条拖拽/点击：直接写 currentTime，不依赖原生缓冲，避免拖完回弹
+var vctrlDragging=false;
+function vctrlSeekFromX(clientX){
+  var track=document.getElementById('vctrlTrack');
+  var el=activeMedia();
+  if(!track||!el||!el.duration) return;
+  var r=track.getBoundingClientRect();
+  var ratio=Math.min(1,Math.max(0,(clientX-r.left)/r.width));
+  el.currentTime=ratio*el.duration;
+}
+(function bindVctrl(){
+  var track=document.getElementById('vctrlTrack');
+  if(!track) return;
+  function xOf(e){return (e.touches&&e.touches[0])?e.touches[0].clientX:e.clientX;}
+  track.addEventListener('pointerdown',function(e){
+    if(DOWNGRADE) return;
+    vctrlDragging=true; vctrlSeekFromX(xOf(e)); e.preventDefault();
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!vctrlDragging||DOWNGRADE) return;
+    vctrlSeekFromX(xOf(e)); e.preventDefault();
+  });
+  window.addEventListener('pointerup',function(){vctrlDragging=false;});
+  track.addEventListener('touchstart',function(e){
+    if(DOWNGRADE) return;
+    vctrlDragging=true; vctrlSeekFromX(xOf(e)); e.preventDefault();
+  },{passive:false});
+  window.addEventListener('touchmove',function(e){
+    if(!vctrlDragging||DOWNGRADE) return;
+    vctrlSeekFromX(xOf(e)); e.preventDefault();
+  },{passive:false});
+  window.addEventListener('touchend',function(){vctrlDragging=false;});
+  // 非降级：点击视频画面切换播放/暂停
+  var pv=document.getElementById('player');
+  if(pv) pv.addEventListener('click',function(){if(!DOWNGRADE)vctrlToggle();});
+})();
+// 对外暴露当前播放状态（供看板娘/页面脚本读取）：标题、当前字幕句、时间、时长、倍速、是否播放中
+function publishNow(){
+  var m=current||{};
+  var line=(subLines.length&&subIdx>=0)?subLines[subIdx].text:'';
+  var el=activeMedia();
+  window.__driveNow={
+    title:m.title||'',
+    slug:m.slug||'',
+    currentLine:line,
+    time:el?el.currentTime:0,
+    duration:el?(el.duration||0):0,
+    rate:el?el.playbackRate:1,
+    playing:el?!el.paused:false
+  };
 }
 
 /* ---------- 倍速 ---------- */
