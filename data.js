@@ -76,10 +76,10 @@ window.MEDIA = [
     duration: "1:11",
     durationSec: 71.0,
     orientation: "square",
-    quality: "音质 90kbps",
+    quality: "音质 128kbps",
     subState: "none",
-    intro: "《Merry Christmas Mr. Lawrence》钢琴演奏音频，Joshua ZY Chen，约1分11秒，音质90kbps。",
-    detail: "本内容为《Merry Christmas Mr. Lawrence》钢琴演奏音频，演奏者 Joshua ZY Chen，时长1:11，音质90kbps。该曲为坂本龙一1983年电影同名配乐代表作，此为钢琴版。与 Ella Zhao 的小提琴版是两条独立作品。不要编造演奏者背景。"
+    intro: "《Merry Christmas Mr. Lawrence》钢琴演奏音频，Joshua ZY Chen，约1分11秒，音质128kbps。",
+    detail: "本内容为《Merry Christmas Mr. Lawrence》钢琴演奏音频，演奏者 Joshua ZY Chen，时长1:11，音质128kbps。该曲为坂本龙一1983年电影同名配乐代表作，此为钢琴版。与 Ella Zhao 的小提琴版是两条独立作品。不要编造演奏者背景。"
   },
   {
     slug: "silent-night-simeon-xia",
@@ -89,10 +89,10 @@ window.MEDIA = [
     duration: "0:39",
     durationSec: 39.1,
     orientation: "square",
-    quality: "音质 60kbps",
+    quality: "音质 96kbps",
     subState: "none",
-    intro: "圣诞颂歌《Silent Night》（平安夜）伴奏版，Simeon Xia，约39秒，音质60kbps。",
-    detail: "本内容为圣诞颂歌《Silent Night》（平安夜），演绎者 Simeon Xia，时长0:39，音质60kbps。《Silent Night》是1818年在奥地利诞生的著名圣诞颂歌，德语原名 Stille Nacht，由 Franz Xaver Gruber 作曲、Joseph Mohr 作词，是世界上被翻译语种最多的歌曲之一。不要编造演绎者背景。"
+    intro: "圣诞颂歌《Silent Night》（平安夜）伴奏版，Simeon Xia，约39秒，音质96kbps。",
+    detail: "本内容为圣诞颂歌《Silent Night》（平安夜），演绎者 Simeon Xia，时长0:39，音质96kbps。《Silent Night》是1818年在奥地利诞生的著名圣诞颂歌，德语原名 Stille Nacht，由 Franz Xaver Gruber 作曲、Joseph Mohr 作词，是世界上被翻译语种最多的歌曲之一。不要编造演绎者背景。"
   },
   {
     slug: "farm-music-test",
@@ -102,10 +102,10 @@ window.MEDIA = [
     duration: "3:10",
     durationSec: 189.6,
     orientation: "square",
-    quality: "音质 60kbps",
+    quality: "音质 96kbps",
     archive: true,
     subState: "none",
-    intro: "农场主题配乐测试存档，约3分10秒，音质60kbps，仅作测试留存。",
-    detail: "本内容为农场主题背景音乐的测试存档（archive），时长3:10，音质60kbps，仅用于测试与留存，非正式发行曲目。不要描述为正式作品。"
+    intro: "农场主题配乐测试存档，约3分10秒，音质96kbps，仅作测试留存。",
+    detail: "本内容为农场主题背景音乐的测试存档（archive），时长3:10，音质96kbps，仅用于测试与留存，非正式发行曲目。不要描述为正式作品。"
   }
 ];
