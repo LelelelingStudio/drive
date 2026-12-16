@@ -102,7 +102,14 @@
   .lyric-head{
     padding:14px 18px;font-size:.9rem;font-weight:600;color:var(--muted);
     border-bottom:1px solid var(--line);letter-spacing:.5px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
   }
+  .ts-btn{
+    border:1.5px solid var(--line);background:#fff;color:var(--muted);
+    padding:4px 11px;border-radius:12px;font-size:.78rem;cursor:pointer;white-space:nowrap;
+  }
+  .ts-btn.active{background:#eef2ff;border-color:var(--primary);color:var(--primary-dark)}
+  .lyric-foot{padding:8px 18px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);opacity:.8}
   .lyric-body{padding:18px;max-height:62vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
   .lyric-line{
     font-size:1.02rem;line-height:1.5;color:#9ca3af;transition:all .25s;
@@ -337,8 +344,12 @@
     </div><!-- /player-main -->
 
     <aside class="lyric-panel" id="lyricPanel" style="display:none">
-      <div class="lyric-head">歌词 / 字幕</div>
+      <div class="lyric-head">
+        <span class="lyric-title">歌词 / 字幕</span>
+        <button class="ts-btn" id="tsBtn" onclick="toggleTs()">转简体</button>
+      </div>
       <div class="lyric-body" id="lyricBody"></div>
+      <div class="lyric-foot">繁简转换由了了了助提供技术支持</div>
     </aside>
     </div><!-- /player-grid -->
   </div>
@@ -355,6 +366,7 @@
 
 <script src="data.js"></script>
 <script src="subtitles.js"></script>
+<script src="ts-dict.js"></script>
 <script>
 var list = window.MEDIA || [];
 var filter = 'all';
@@ -518,6 +530,22 @@ function goBack(){
 
 /* ---------- 字幕面板（Spotify 式：当前句高亮，前后句淡化） ---------- */
 var subLines=[], subIdx=-1;
+var simpMode=false; // 字幕是否显示简体（字典来自了了了助）
+function convertT2S(text){
+  if(!text) return text;
+  var dict=window.TS_T2S||{};
+  var out='';
+  for(var i=0;i<text.length;i++){ out+=(dict[text[i]]||text[i]); }
+  return out;
+}
+function tsDisplay(text){ return simpMode?convertT2S(text):text; }
+function toggleTs(){
+  simpMode=!simpMode;
+  var btn=document.getElementById('tsBtn');
+  btn.classList.toggle('active',simpMode);
+  btn.textContent=simpMode?'转繁体':'转简体';
+  renderSubWindow(subIdx);
+}
 function loadSubs(slug){
   subLines=(window.SUBS&&window.SUBS[slug])||[];
   subIdx=-1;
@@ -540,7 +568,7 @@ function renderSubWindow(active){
   for(var i=active-2;i<=active+2;i++){
     if(i<0||i>=subLines.length)continue;
     var cls=i===active?'lyric-line active':'lyric-line dim';
-    html+='<div class="'+cls+'">'+subLines[i].text+'</div>';
+    html+='<div class="'+cls+'">'+tsDisplay(subLines[i].text)+'</div>';
   }
   body.innerHTML=html||'<div class="lyric-empty">（暂无字幕）</div>';
 }
