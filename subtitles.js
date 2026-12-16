@@ -39,6 +39,26 @@ window.SUBS = {
     { start: 69.03, end: 73.00, text: "But the very next day, you gave it away" },
     { start: 73.00, end: 77.95, text: "This year, to save me from tears" },
     { start: 77.95, end: 81.00, text: "I'll give it to someone special" }
+  ],
+
+  // 馨香的没药 —— Shizuku Chen 教练（影片版时间轴）
+  "fragrant-myrrh-shizuku-chen": [
+    { start: 7.643, end: 11.843, text: "你生命吐馨香" },
+    { start: 11.893, end: 16.254, text: "有如一袋沒藥" },
+    { start: 16.304, end: 25.178, text: "我將你珍藏在我的胸懷" },
+    { start: 25.592, end: 29.896, text: "南風吹雪花飛" },
+    { start: 29.946, end: 34.679, text: "年年許多歲月" },
+    { start: 34.729, end: 43.519, text: "久久終不改我的深愛" },
+    { start: 43.669, end: 47.880, text: "雖有荊棘叢" },
+    { start: 47.930, end: 52.106, text: "生在我的園中" },
+    { start: 52.156, end: 55.067, text: "他醫治我的傷" },
+    { start: 55.117, end: 62.144, text: "除去我的憂" },
+    { start: 62.489, end: 66.688, text: "你生命吐馨香" },
+    { start: 66.738, end: 70.833, text: "有如一袋沒藥" },
+    { start: 70.883, end: 79.522, text: "我將你珍藏在我的胸懷" },
+    { start: 79.672, end: 83.906, text: "長相依　不分離" },
+    { start: 83.956, end: 88.596, text: "我將你的愛情" },
+    { start: 88.646, end: 98.600, text: "深深刻印成我的性命" }
   ]
 
 };
