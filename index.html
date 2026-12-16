@@ -459,7 +459,7 @@ function showPlayer(m){
     if(fs) fs.classList.add('hidden');
     document.getElementById('aTitle').textContent=m.title;
     document.getElementById('aSub').textContent=m.subtitle;
-    audio.src='media/'+m.slug+'/audio.m4a';
+    audio.src='media/'+m.slug+'/audio.mp3';
     audio.load();
     updateSnow(0);
     document.getElementById('levelBar').innerHTML='<span class="hint">'+(m.quality||'')+'</span>';

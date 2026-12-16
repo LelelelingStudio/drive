@@ -2,7 +2,7 @@
 // slug 用于独立链接：index.html?v=slug
 // 线上文件名全英文；title 为网页显示的原始名称。
 // 视频 levels 为该内容支持的清晰度档（从高到低）；文件在 media/<slug>/<level>.mp4。
-// 音频为 media/<slug>/audio.m4a。
+// 音频为 media/<slug>/audio.mp3。
 // intro：页面上显示的简洁介绍；detail：只交给小了的详细后台资料，不在页面展示。
 window.MEDIA = [
   {
