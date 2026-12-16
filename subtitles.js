@@ -27,7 +27,7 @@ window.SUBS = {
     { start: 22.30, end: 26.00, text: "I keep my distance, but you still catch my eye" },
     { start: 26.00, end: 30.25, text: "Tell me, baby, do you recognize me?" },
     { start: 30.25, end: 33.00, text: "Well, it's been a year, it doesn't surprise me" },
-    { start: 33.00, end: 37.79, text: "Happy Christmas, I wrapped it up and sent it" },
+    { start: 33.00, end: 37.79, text: "Merry Christmas, I wrapped it up and sent it" },
     { start: 37.79, end: 42.00, text: "With a note saying, \"I love you,\" I meant it" },
     { start: 42.00, end: 46.78, text: "Now I know what a fool I've been" },
     { start: 46.78, end: 50.00, text: "But if you kissed me now, I know you'd fool me again" },
