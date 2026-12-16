@@ -107,5 +107,17 @@ window.MEDIA = [
     subState: "none",
     intro: "农场主题配乐测试存档，约3分10秒，音质96kbps，仅作测试留存。",
     detail: "本内容为农场主题背景音乐的测试存档（archive），时长3:10，音质96kbps，仅用于测试与留存，非正式发行曲目。不要描述为正式作品。"
+  },
+  {
+    slug: "mary-did-you-know-lucy-wang-lois-tong",
+    title: "Mary Did You Know——Lucy Wang & Lois Tong",
+    subtitle: "音频",
+    kind: "audio",
+    duration: "1:40",
+    durationSec: 100.4,
+    orientation: "square",
+    quality: "音质 192kbps",
+    intro: "圣诞颂歌《Mary Did You Know》（玛丽，你可知道）合唱音频，Lucy Wang 与 Lois Tong，约1分40秒，音质192kbps。",
+    detail: "本内容为圣诞赞美诗《Mary, Did You Know?》（玛丽，你可知道）合唱音频，演唱者 Lucy Wang 与 Lois Tong，时长1:40，音质192kbps。该曲由 Mark Lowry 作词、Buddy Greene 作曲，1998年收录于 Gaither 专辑《Still The Greatest Story Ever Told》，歌词围绕玛利亚与圣婴耶稣的奥秘，是流传很广的圣诞/赞美诗歌。本条目歌词以播放页面字幕面板为准；不要编造演唱者背景与未提供的细节。"
   }
 ];

@@ -59,6 +59,34 @@ window.SUBS = {
     { start: 79.672, end: 83.906, text: "長相依　不分離" },
     { start: 83.956, end: 88.596, text: "我將你的愛情" },
     { start: 88.646, end: 98.600, text: "深深刻印成我的性命" }
+  ],
+
+  // Mary Did You Know —— Lucy Wang & Lois Tong（合唱版时间轴，英文）
+  "mary-did-you-know-lucy-wang-lois-tong": [
+    { start: 0.00, end: 4.58, text: "Mary, did you know that your baby boy" },
+    { start: 4.58, end: 9.20, text: "Will one day walk on water?" },
+    { start: 9.20, end: 13.95, text: "Mary, did you know that your baby boy" },
+    { start: 13.95, end: 18.09, text: "Will save our sons and daughters?" },
+    { start: 18.09, end: 23.08, text: "Did you know that your baby boy" },
+    { start: 23.08, end: 27.84, text: "Has come to make you new?" },
+    { start: 27.84, end: 29.00, text: "This child that you've delivered" },
+    { start: 29.00, end: 32.00, text: "Will soon deliver you" },
+    { start: 32.00, end: 35.91, text: "Mary, did you know that your baby boy" },
+    { start: 35.91, end: 40.00, text: "Will give sight to the blind man?" },
+    { start: 40.00, end: 43.91, text: "Mary, did you know that your baby boy" },
+    { start: 43.91, end: 48.00, text: "Will calm a storm with His hand?" },
+    { start: 48.00, end: 52.84, text: "Did you know that your baby boy" },
+    { start: 52.84, end: 57.67, text: "Has walked where angels trod?" },
+    { start: 57.67, end: 62.67, text: "When you kiss your little baby" },
+    { start: 62.67, end: 65.00, text: "You've kissed the face of God" },
+    { start: 65.00, end: 69.01, text: "Mary, did you know that your baby boy" },
+    { start: 69.01, end: 73.88, text: "Is Lord of all creation?" },
+    { start: 73.88, end: 78.07, text: "Mary, did you know that your baby boy" },
+    { start: 78.07, end: 81.00, text: "Will one day rule the nations?" },
+    { start: 81.00, end: 86.76, text: "Did you know that your baby boy" },
+    { start: 86.76, end: 92.34, text: "Is Heaven's perfect Lamb?" },
+    { start: 92.34, end: 98.46, text: "This sleeping child you're holding" },
+    { start: 98.46, end: 100.00, text: "Is the Great I Am" }
   ]
 
 };
