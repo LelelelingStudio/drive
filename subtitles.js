@@ -87,6 +87,42 @@ window.SUBS = {
     { start: 86.76, end: 92.34, text: "Is Heaven's perfect Lamb?" },
     { start: 92.34, end: 98.46, text: "This sleeping child you're holding" },
     { start: 98.46, end: 100.00, text: "Is the Great I Am" }
+  ],
+
+  // Santa Baby —— Rebecca Chen（whisper 时间轴 + 公开歌词校正，英文）
+  "santa-baby-rebecca-chen": [
+    { start: 0.00, end: 7.16, text: "Santa baby, just slip a sable under the tree" },
+    { start: 7.16, end: 11.00, text: "For me" },
+    { start: 11.00, end: 16.06, text: "Been an awful good girl, Santa baby" },
+    { start: 16.06, end: 20.00, text: "So hurry down the chimney tonight" },
+    { start: 20.00, end: 24.05, text: "Santa baby, a '54 convertible too," },
+    { start: 24.05, end: 26.00, text: "Light blue" },
+    { start: 26.00, end: 30.82, text: "I'll wait up for you, dear, Santa baby" },
+    { start: 30.82, end: 35.00, text: "So hurry down the chimney tonight" },
+    { start: 35.00, end: 39.83, text: "Think of all the fun I've missed" },
+    { start: 39.83, end: 43.00, text: "Think of all the fellas that I haven't kissed" },
+    { start: 43.00, end: 47.82, text: "Next year I could be just as good" },
+    { start: 47.82, end: 52.00, text: "If you check off my Christmas list" },
+    { start: 52.00, end: 56.05, text: "Santa baby, I want a yacht" },
+    { start: 56.05, end: 58.00, text: "And really that's not a lot" },
+    { start: 58.00, end: 62.78, text: "Been an angel all year, Santa baby" },
+    { start: 62.78, end: 67.00, text: "So hurry down the chimney tonight" },
+    { start: 67.00, end: 71.74, text: "Santa honey, one little thing I really need" },
+    { start: 71.74, end: 77.68, text: "The deed to a platinum mine, Santa baby" },
+    { start: 77.68, end: 82.00, text: "So hurry down the chimney tonight" },
+    { start: 82.00, end: 85.63, text: "Santa cutie, fill my stocking with a duplex" },
+    { start: 85.63, end: 88.00, text: "And checks" },
+    { start: 88.00, end: 92.42, text: "Sign your 'X' on the line, Santa cutie" },
+    { start: 92.42, end: 97.00, text: "So hurry down the chimney tonight" },
+    { start: 97.00, end: 100.52, text: "Come and trim my Christmas tree" },
+    { start: 100.52, end: 104.00, text: "With some decorations bought at Tiffany's" },
+    { start: 104.00, end: 109.73, text: "I really do believe in you" },
+    { start: 109.73, end: 113.00, text: "Let's see if you believe in me" },
+    { start: 113.00, end: 116.95, text: "Santa baby, forgot to mention one little thing" },
+    { start: 116.95, end: 119.00, text: "A ring" },
+    { start: 119.00, end: 124.30, text: "I don't mean on the phone, Santa baby" },
+    { start: 124.30, end: 129.00, text: "So hurry down the chimney tonight" },
+    { start: 129.00, end: 133.00, text: "Hurry down the chimney tonight" }
   ]
 
 };

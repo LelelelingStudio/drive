@@ -129,8 +129,7 @@ window.MEDIA = [
     durationSec: 133.5,
     orientation: "square",
     quality: "音质 192kbps",
-    subState: "pending",
     intro: "经典圣诞歌曲《Santa Baby》演唱音频，Rebecca Chen，约2分13秒，音质192kbps。",
-    detail: "本内容为圣诞歌曲《Santa Baby》演唱音频，演唱者 Rebecca Chen，时长2:13，音质192kbps，立体声。《Santa Baby》是1953年问世的经典圣诞歌曲，由 Joan Javits 与 Philip Springer 创作，Eartha Kitt 首唱；本条目歌词字幕整理中，暂不展示逐句歌词，不要编造演唱者背景与未提供的细节。"
+    detail: "本内容为圣诞歌曲《Santa Baby》演唱音频，演唱者 Rebecca Chen，时长2:13，音质192kbps，立体声。《Santa Baby》是1953年问世的经典圣诞歌曲，由 Joan Javits 与 Philip Springer 创作，Eartha Kitt 首唱；逐句英文歌词以播放页面字幕面板为准，不要编造演唱者背景与未提供的细节。"
   }
 ];
