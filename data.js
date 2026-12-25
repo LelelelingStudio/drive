@@ -119,5 +119,18 @@ window.MEDIA = [
     quality: "音质 192kbps",
     intro: "圣诞颂歌《Mary Did You Know》（玛丽，你可知道）合唱音频，Lucy Wang 与 Lois Tong，约1分40秒，音质192kbps。",
     detail: "本内容为圣诞赞美诗《Mary, Did You Know?》（玛丽，你可知道）合唱音频，演唱者 Lucy Wang 与 Lois Tong，时长1:40，音质192kbps。该曲由 Mark Lowry 作词、Buddy Greene 作曲，1998年收录于 Gaither 专辑《Still The Greatest Story Ever Told》，歌词围绕玛利亚与圣婴耶稣的奥秘，是流传很广的圣诞/赞美诗歌。本条目歌词以播放页面字幕面板为准；不要编造演唱者背景与未提供的细节。"
+  },
+  {
+    slug: "santa-baby-rebecca-chen",
+    title: "Santa Baby——Rebecca Chen",
+    subtitle: "音频",
+    kind: "audio",
+    duration: "2:13",
+    durationSec: 133.5,
+    orientation: "square",
+    quality: "音质 192kbps",
+    subState: "pending",
+    intro: "经典圣诞歌曲《Santa Baby》演唱音频，Rebecca Chen，约2分13秒，音质192kbps。",
+    detail: "本内容为圣诞歌曲《Santa Baby》演唱音频，演唱者 Rebecca Chen，时长2:13，音质192kbps，立体声。《Santa Baby》是1953年问世的经典圣诞歌曲，由 Joan Javits 与 Philip Springer 创作，Eartha Kitt 首唱；本条目歌词字幕整理中，暂不展示逐句歌词，不要编造演唱者背景与未提供的细节。"
   }
 ];
