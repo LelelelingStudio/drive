@@ -55,20 +55,6 @@ window.MEDIA = [
     detail: "本内容为《Merry Christmas Mr. Lawrence》（圣诞快乐，劳伦斯先生）小提琴演奏视频，演奏者 Ella Zhao，时长4:52，竖屏，最高480p。该曲是坂本龙一（Ryuichi Sakamoto）为1983年同名电影创作的配乐，也是他的代表作之一，旋律被广泛改编为纯音乐演奏，此为小提琴独奏改编版。与 Joshua Chen 的钢琴版是两条独立作品。不要编造演奏者背景；作曲家生平只讲公认常识，不展开未提供细节。"
   },
   {
-    slug: "studio-intro-old",
-    title: "工作室介绍视频（旧版存档）",
-    subtitle: "存档 · 视频",
-    kind: "video",
-    duration: "1:38",
-    durationSec: 97.9,
-    orientation: "landscape",
-    levels: ["480p", "360p", "240p", "144p"],
-    archive: true,
-    subState: "none",
-    intro: "了了了岭工作室的早期宣传片，状态很旧，约6个月前录制，仅作存档。",
-    detail: "本内容是了了了岭工作室的早期宣传片（archive 存档），状态非常古老，约6个月前的版本，时长1:38，横屏，最高480p，只作历史留存，不代表当前工作室样貌，不要说成最新介绍。"
-  },
-  {
     slug: "lawrence-piano-joshua-chen",
     title: "圣诞快乐劳伦斯先生 · 钢琴——Joshua ZY Chen",
     subtitle: "音频",
